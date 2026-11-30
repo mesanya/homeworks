@@ -9,13 +9,25 @@ print("Второй список:", list2)
 comb = list1 + list2
 print("Элементы обоих списков:", comb)
 
-no_dup = list(set(list1 + list2))
+no_dup = []
+for item in comb:
+    if item not in no_dup:
+        no_dup.append(item)
 print("Без повторений:", no_dup)
 
-common = list(set(list1) & set(list2))
+common = []
+for item in list1:
+    if item in list2 and item not in common:
+        common.append(item)
 print("Общие элементы:", common)
 
-unique = list(set(list1) ^ set(list2))
+unique = []
+for item in list1:
+    if item not in list2 and item not in unique:
+        unique.append(item)
+for item in list2:
+    if item not in list1 and item not in unique:
+        unique.append(item)
 print("Уникальные элементы каждого списка:", unique)
 
 min_max = [min(list1), max(list1), min(list2), max(list2)]
